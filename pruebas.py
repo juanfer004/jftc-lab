@@ -346,6 +346,15 @@ class Lectura(unittest.TestCase):
              "(2) Includes 1,200,000 shares of common stock issuable upon exercise of warrants held by Acme. (3) Based on a Schedule 13G. "
              "(4) Zeta Corp is controlled by Mr. Mora, our director. (5) End.")
 
+    def test_demo(self):
+        import demo
+        page = open("index.html", encoding="utf-8").read()
+        for old, _ in demo.SWAP:
+            self.assertEqual(page.count(old), 1, old)
+        p = {"what": "Accionista: Ana Ruiz", "shares": 5}
+        r = demo.anonymous({"float_est": {"parts": [{"what": "Directivos"}, p, {"what": "Accionista: Beta SA"}], "big": [p]}})
+        self.assertEqual([x["what"] for x in r["float_est"]["parts"]], ["Directivos", "Accionista: titular 1", "Accionista: titular 2"])
+
     def test_grandes_accionistas(self):
         import server
         x = recent.table_holders(self.TABLA)

@@ -9,7 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 
 YAHOO = "https://query1.finance.yahoo.com/"
-UA = {"User-Agent": "DilutionTracker/1.0 (personal research tool)"}
+UA = {"User-Agent": "JFTC-LAB/1.0 (personal research tool)"}
 
 
 def day(ts, offset):

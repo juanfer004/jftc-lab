@@ -1,4 +1,4 @@
-"""Dilution Tracker: servidor local, solo biblioteca estandar. Uso: py server.py"""
+"""JFTC LAB: servidor local, solo biblioteca estandar. Uso: py server.py"""
 import gzip
 import hashlib
 import json
@@ -147,7 +147,7 @@ def fetch(url, headers=None, source=""):
 
 def sec_text(url):
     contact = config().get("sec_contact", "").strip()
-    ua = "DilutionTracker/1.0 " + (contact or "(personal research tool)")
+    ua = "JFTC-LAB/1.0 " + (contact or "(personal research tool)")
     for attempt in range(3):
         try:
             return _sec_once(url, ua)
@@ -1404,7 +1404,7 @@ if __name__ == "__main__":
         if "--no-browser" not in sys.argv:
             webbrowser.open(f"http://127.0.0.1:{PORT}")
         sys.exit(1)
-    print(f"Dilution Tracker en http://127.0.0.1:{PORT}  (Ctrl+C para cerrar)")
+    print(f"JFTC LAB en http://127.0.0.1:{PORT}  (Ctrl+C para cerrar)")
     if "--no-browser" not in sys.argv:
         webbrowser.open(f"http://127.0.0.1:{PORT}")
     threading.Thread(target=lambda: screener_now(), daemon=True).start()  # la primera lectura es la mas larga: se adelanta
