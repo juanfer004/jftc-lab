@@ -1,0 +1,12 @@
+# privado: email de contacto y cifras copiadas de plataformas de pago
+config.json
+contrastes.json
+# datos que la app genera sola
+cache_sec/
+cifras_anteriores.json
+gaps_mercado.json
+noche.json
+paises.json
+*.tmp
+__pycache__/
+.claude/

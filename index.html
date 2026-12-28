@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JFTC LAB</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%229%22%20fill%3D%22%232432e6%22/%3E%3Cg%20transform%3D%22translate%286.500%206%29%20scale%28.75%29%22%3E%3Cpath%20d%3D%22M27%204h12v14H27z%22%20fill%3D%22%23aeb5ff%22/%3E%3Cpath%20d%3D%22M27%2023h12v6a15%2015%200%200%201-30%200v-2h12v2a3%203%200%200%200%206%200z%22%20fill%3D%22%23fff%22/%3E%3C/g%3E%3C/svg%3E">
+<script>if(localStorage.getItem("modo")==="oscuro")document.documentElement.classList.add("dark")</script>
+<style>
+:root{color-scheme:light;--bg:#fff;--panel:#fff;--raise:#f2f3f8;--line:#e2e4ec;--axis:#a9aebd;--ink:#0d0f1a;--dim:#5c6172;--acc:#2432e6;--onacc:#fff;--blue:#2432e6;--link:#2432e6;--up:#12a066;--upt:#0a7748;--down:#e5383f;--downt:#c41f29;--warn:#f08c00;--warnt:#9c5600;--num:Bahnschrift,"DIN Alternate","Roboto Condensed","Segoe UI",sans-serif}
+:root.dark{color-scheme:dark;--bg:#0e0f14;--panel:#0e0f14;--raise:#1b1d27;--line:#2a2d3a;--axis:#5a6074;--ink:#f3f4f9;--dim:#9ca1b3;--acc:#8794ff;--onacc:#0b0d1c;--blue:#8794ff;--link:#a3adff;--up:#1fae74;--upt:#4fd39c;--down:#ea5257;--downt:#ff8a8d;--warn:#f29a2e;--warnt:#f7b161}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid var(--axis);border-radius:0;padding:6px 2px}
+select{background:var(--bg)}
+button{cursor:pointer;border:1px solid var(--axis);border-radius:99px;padding:6px 16px}button:hover{border-color:var(--acc);color:var(--acc)}
+input:hover,textarea:hover{border-color:var(--acc)}input[type=checkbox]{accent-color:var(--acc);vertical-align:-1px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:3px}
+h1,h2,h3,p,dl,dd{margin:0}h2{font-size:16px;font-weight:600;margin-bottom:16px}h3{font-size:15px;font-weight:600;margin:22px 0 8px}
+.wrap,main{max-width:1560px;margin:auto;padding:0 32px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:12px 36px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;flex:none}.brand svg{width:34px;height:34px}.brand b{font:700 24px/1 var(--num);letter-spacing:-.01em}.brand span{font-weight:300;margin-left:5px}
+#f{flex:1;max-width:380px;display:flex;align-items:center;border-bottom:2px solid var(--ink)}#f:focus-within{border-color:var(--acc)}
+#t{flex:1;min-width:0;border:0;outline:0;font:600 19px/1.3 var(--num);text-transform:uppercase}#t::placeholder{text-transform:none;font:15px/1.5 "Segoe UI Variable Text","Segoe UI",sans-serif;color:var(--dim)}
+#f button{border:0;color:var(--acc);font-weight:600;padding:6px 0 6px 12px}#f button:hover{text-decoration:underline;text-underline-offset:4px}
+nav.menu{display:flex;gap:4px 26px;margin-left:auto}nav.menu button{border:0;padding:6px 0;color:var(--dim);border-radius:0;border-bottom:2px solid transparent}nav.menu button:hover{color:var(--ink)}nav.menu button.on{color:var(--ink);font-weight:600;border-color:var(--acc)}
+#list{display:flex;flex-wrap:wrap;gap:4px 20px;padding-top:16px}#list:empty{display:none}
+.chip{display:inline-flex;align-items:baseline}.chip button{border:0;padding:2px 0;font:600 17px/1.4 var(--num)}.chip button+button{color:var(--dim);padding:2px 6px;font-weight:400}
+main{padding-top:36px;padding-bottom:80px;display:grid;gap:48px 40px;grid-template-columns:repeat(3,minmax(0,1fr))}
+#pane{display:grid;gap:48px 40px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.quad{display:grid;gap:40px;grid-template-columns:repeat(4,minmax(0,1fr))}
+section{min-width:0}.quad section,#pane section{border-top:1px solid var(--line);padding-top:16px}
+.w3{grid-column:1/-1}.w2{grid-column:span 2}
+.dim{color:var(--dim)}.err{color:var(--downt)}.note{color:var(--dim);font-size:13px;margin-top:12px;max-width:95ch}
+.up{color:var(--upt)}.down{color:var(--downt)}
+.row{display:flex;gap:10px 18px;align-items:center;flex-wrap:wrap}
+.solid{background:var(--acc);border-color:var(--acc);color:var(--onacc);font-weight:600}.solid:hover{color:var(--onacc);opacity:.88}
+.title{font:700 clamp(38px,4.6vw,64px)/1 var(--num);letter-spacing:-.025em}
+.hero{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:flex-start;justify-content:space-between}
+.hero h1,.hero .px{font:700 clamp(64px,8.4vw,124px)/.86 var(--num);letter-spacing:-.035em}.hero .px{font-weight:300;text-align:right}
+.hero .px small{display:inline-block;font-size:.3em;font-weight:600;letter-spacing:0;vertical-align:top;line-height:1.3}
+.hero>div:first-child{flex:1 1 340px;min-width:0}.hero .side{flex:none;max-width:100%}.hero p{margin-top:12px}.hero h1+p{font-size:18px;font-weight:600;margin-top:18px}.hero .side p{text-align:right}.hero .side .row{justify-content:flex-end}
+.anat{display:flex;gap:3px;height:76px;margin-bottom:14px}.anat i{min-width:4px;border-radius:2px}
+.f0{background:var(--acc)}.f1{background:var(--ink)}.f2{background:var(--axis)}.f3{background:repeating-linear-gradient(135deg,var(--warn) 0 5px,transparent 5px 10px);box-shadow:inset 0 0 0 1.5px var(--warn)}
+.parts4{display:flex;flex-wrap:wrap;gap:14px 44px}.parts4 dt{color:var(--dim);font-size:14px}.parts4 dt i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:8px;vertical-align:-1px}.parts4 dd{font:600 25px/1.25 var(--num)}.parts4 small{display:block;font:13px/1.4 "Segoe UI Variable Text","Segoe UI",sans-serif;color:var(--dim)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:24px 32px}
+.stats dt{color:var(--dim);font-size:14px}.stats dd{font:600 25px/1.25 var(--num)}.stats small{display:block;color:var(--dim);font:13px/1.4 "Segoe UI Variable Text","Segoe UI",sans-serif;margin-top:2px}
+.tabs{display:flex;gap:28px;overflow-x:auto;margin-bottom:-36px}.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--dim);white-space:nowrap;padding:8px 0;font-size:17px}.tabs button[aria-selected=true]{color:var(--ink);font-weight:600;border-color:var(--acc)}
+.live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--up);margin-left:4px;vertical-align:middle}.warnt{color:var(--warnt)}#st.quick td{padding-top:9px;padding-bottom:9px;white-space:nowrap}
+.seg{display:inline-flex;gap:18px}.seg button{border:0;border-bottom:2px solid transparent;border-radius:0;color:var(--dim);padding:3px 0}.seg button.on{color:var(--ink);font-weight:600;border-color:var(--acc)}
+.tv{height:540px!important}.tv>div{height:100%!important}.tv iframe{width:100%!important;height:100%!important;border:0}
+.tag{color:var(--acc);font-weight:600;font-size:13px}
+.oh{display:grid;grid-template-columns:72px 1fr;gap:2px 10px;align-items:center;font:12px/1.3 var(--num);color:var(--dim)}.oh span{text-align:right}.oh i{height:11px;border-radius:0 2px 2px 0;min-width:1px}.oh .now{grid-column:1/-1;border-top:2px solid var(--ink);color:var(--ink);font-weight:600;font-size:14px;padding:3px 0 5px;margin-top:3px}
+.scroll{overflow:auto;max-height:440px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}th:last-child,td:last-child{padding-right:0}th{color:var(--dim);font-weight:400;font-size:13px;position:sticky;top:0;background:var(--bg);white-space:nowrap}
+td a{white-space:nowrap}td.n{font-family:var(--num);font-size:15px}.n{text-align:right;white-space:nowrap}
+#st td{vertical-align:middle;line-height:1.35;padding-right:16px}#st td:last-child{padding-right:0}#st tbody tr{cursor:pointer}#st tbody tr:hover{background:var(--raise)}
+#st td>button{border:0;padding:0;font:700 23px/1.1 var(--num)}#st .co{max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#st td.n b{font-size:18px;font-weight:600}
+.filters{gap:12px 28px}.filters input[type=number]{width:92px;font:600 17px/1.3 var(--num);margin-left:4px}
+.sig{display:grid;grid-template-columns:74px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.sig:last-of-type{border:0}
+.lv{white-space:nowrap}.lv i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:var(--axis)}.lv.alta i{background:var(--down)}.lv.media i{background:var(--warn)}
+.news{list-style:none;margin:0;padding:0;max-height:540px;overflow:auto}.news li{padding:12px 0;border-bottom:1px solid var(--line)}.news li:first-child{padding-top:0}.news a{color:var(--ink)}.news small{display:block;color:var(--dim);margin-top:2px}
+.split{display:flex;gap:2px;height:22px}.split i{border-radius:2px;min-width:3px}
+.split .r,.key .r{background:var(--down)}.split .g,.key .g{background:var(--up)}
+.key{display:flex;justify-content:space-between;margin-bottom:8px}.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px}
+.mini{width:84px;height:5px;margin-top:5px}.mini i{border-radius:1px}
+svg{display:block;width:100%;overflow:visible}svg text{fill:var(--dim);font:12px var(--num)}
+.chart{position:relative}
+#tip{position:fixed;pointer-events:none;z-index:9;background:var(--ink);color:var(--bg);border-radius:4px;padding:8px 12px;font-size:13px;max-width:290px;white-space:pre-line}
+.badge{display:inline-block;background:var(--down);color:#fff;border-radius:2px;padding:0 6px;font-size:12px;font-weight:600;white-space:nowrap}:root.dark .badge{color:#1c0506}
+.badge.warn,:root.dark .badge.warn{background:none;color:var(--warnt);box-shadow:inset 0 0 0 1px var(--warn)}
+.alert{display:flex;gap:18px;align-items:flex-start}.alert .badge{font:700 17px/1.7 var(--num);padding:0 12px}
+.big{font:600 29px/1.1 var(--num);letter-spacing:-.01em}
+.meter{position:relative;display:flex;gap:2px;height:8px;margin:18px 0 8px}.meter i{border-radius:1px;opacity:.22}.meter i.on{opacity:1}
+.meter b{position:absolute;top:-6px;width:3px;height:20px;margin-left:-1.5px;background:var(--ink);box-shadow:0 0 0 2px var(--bg)}
+.ends{display:flex;justify-content:space-between;color:var(--dim);font-size:12px}
+.parts{margin-top:14px}.parts div{display:grid;grid-template-columns:1fr auto;gap:12px;padding:6px 0;font-size:14px}.parts b{font-weight:600;text-align:right}.parts span:first-child{color:var(--dim)}.parts span:nth-child(3){display:none}
+.bar{width:84px;height:5px;background:var(--line);overflow:hidden;margin-top:5px;border-radius:1px}.bar i{display:block;height:100%}
+.trust td:first-child{color:var(--dim)}
+textarea{width:100%;min-height:110px;resize:vertical}
+dialog{color:inherit;background:var(--bg);border:0;border-radius:4px;padding:32px;width:min(560px,92vw)}dialog::backdrop{background:#0d0f1a99}dialog h2{font-size:22px}dialog label{display:block;margin:20px 0}dialog input{width:100%;margin:6px 0}
+@media(max-width:1200px){.quad{grid-template-columns:repeat(2,minmax(0,1fr))}main,#pane{grid-template-columns:minmax(0,1fr)}.w2{grid-column:auto}header .wrap{flex-wrap:wrap;padding-top:12px;padding-bottom:12px}}
+@media(max-width:700px){.wrap,main{padding-left:16px;padding-right:16px}header{position:static}main{gap:36px}.quad{grid-template-columns:minmax(0,1fr)}#f{flex:1 1 100%;max-width:none;order:3}nav.menu{order:4;margin:0;flex-wrap:wrap}.hero .px,.hero .side p{text-align:left}.hero .side .row{justify-content:flex-start}.anat{height:52px}.tv{height:420px!important}#st td:first-child,#st th:first-child{position:sticky;left:0;background:var(--bg)}#st .co{max-width:120px}}
+#hbar p{padding-top:16px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="JFTC LAB"><path d="M27 4h12v14H27z" fill="var(--acc)"/><path d="M27 23h12v6a15 15 0 0 1-30 0v-2h12v2a3 3 0 0 0 6 0z" fill="currentColor"/></svg><b>JFTC<span>LAB</span></b></div>
+  <form id="f"><input id="t" aria-label="Ticker" placeholder="Escribe un ticker" maxlength="10" autocomplete="off" required><button>Analizar</button></form>
+  <nav class="menu"><button id="scan">Scanner</button><button id="gapnav">Gaps del 70%</button><button id="health"><span class="lv"><i></i></span>Estado</button><button id="cfg">Ajustes</button><button id="mode"></button></nav>
+</div></header>
+<div class="wrap"><div id="hbar" role="status"></div><div id="list" aria-label="Mi lista"></div></div>
+<main id="main"></main>
+<div id="tip" hidden></div>
+<dialog id="dlg"><form id="cf">
+  <h2>Ajustes</h2>
+  <p class="dim">La app es gratuita y no usa claves. La SEC solo deja leer el texto de sus documentos a programas que se identifican con un email de contacto.</p>
+  <label>Contacto para la SEC (nombre y email) <span id="s_sec_contact" class="dim"></span><input name="sec_contact" autocomplete="off"><small class="dim">Se guarda sin cifrar en config.json, en este ordenador, y se envía a sec.gov en cada consulta. Escribe - para borrarlo.</small></label>
+  <p id="cerr" class="err"></p>
+  <div class="row"><button>Guardar</button><button type="button" id="close">Cerrar</button></div>
+</form></dialog>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const link=(u,x)=>/^https?:\/\//.test(u||'')?`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(x)}</a>`:esc(x);
+const num=v=>v==null?'':new Intl.NumberFormat('es-ES',{notation:'compact',maximumFractionDigits:Math.abs(v)>=1e8?0:1}).format(v);
+const full=v=>v==null?'':Math.round(v).toLocaleString('es-ES',{useGrouping:'always'});
+const mes=v=>v>24?'Más de 24':v.toLocaleString('es-ES',{minimumFractionDigits:1,maximumFractionDigits:1});
+const pc=v=>v==null?'':(v>0?'+':'')+v.toLocaleString('es-ES',{maximumFractionDigits:1})+'%';
+const cls=v=>v>0?'up':v<0?'down':'';
+const price=v=>v==null?'':v.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:v<1?4:2});
+const api=async(p,o)=>{
+  for(let n=0;;n++){
+    let r,d;
+    try{r=await fetch(p,o);d=await r.json()}
+    catch{if(!o&&n<2){await new Promise(f=>setTimeout(f,700*(n+1)));continue}throw Error('El servidor local no responde. Abre iniciar.bat.')}  // una lectura cortada se repite; un guardado no
+    if(!r.ok)throw Error(d.error);return d;
+  }
+};
+const sect=(c,h,b)=>`<section class="${c}"><h2>${h}</h2>${b}</section>`;
+let cur='',S=null,Q=null,run=0,list=JSON.parse(localStorage.getItem('list')||'[]');
+
+function drawList(){
+  $('#list').innerHTML=list.map(t=>`<span class="chip"><button data-go="${esc(t)}">${esc(t)}</button><button data-del="${esc(t)}" aria-label="Quitar ${esc(t)}">×</button></span>`).join('');
+  localStorage.setItem('list',JSON.stringify(list));
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button'),r=e.target.closest('tr[data-go]');
+  if(b?.dataset.del){list=list.filter(x=>x!==b.dataset.del);drawList()}
+  else if(b?.dataset.go||r)load(b?.dataset.go||r.dataset.go);
+  else if(b?.dataset.tab)tab(b.dataset.tab);
+  else if(b?.id==='opencfg')$('#cfg').click();
+  else if(b?.id==='save'){if(!list.includes(cur))list.push(cur);drawList();b.textContent='En tu lista'}
+});
+$('#f').onsubmit=e=>{e.preventDefault();load($('#t').value.trim().toUpperCase())};
+const tip=$('#tip');
+const showTip=(e,x)=>{tip.textContent=x;tip.hidden=false;tip.style.left=Math.max(4,Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8))+'px';tip.style.top=Math.max(4,e.clientY-tip.offsetHeight-12)+'px'};
+document.addEventListener('pointermove',e=>{const m=e.target.closest?.('[data-tip]');if(m)showTip(e,m.dataset.tip);else if(!e.target.closest?.('.hover'))tip.hidden=true});
+
+/* ---------- Scanner ---------- */
+const nav=k=>['scan','gapnav','health'].forEach(i=>$('#'+i).classList.toggle('on',i===k));
+const cat=c=>c?`<span class="tag">${esc(c.kind)}</span>`:'<span class="dim">Sin catalizador claro</span>';
+let scanTop=0,scanData=null,only70=false,scanView='',scanTimer=0;
+const VIEWS={night:'Nocturna',pre:'Premarket',regular:'Mercado',post:'After hours'},scanF={pmin:'0.01',pmax:'20',cmin:'5',vmin:'500000',bmin:'3',nmin:'0'};
+const LAND={},land=t=>{const c=LAND[t];return !c?'<span class="dim">…</span>':/^(China|Hong Kong|Macao)$/.test(c)?`<span class="badge">${esc(c)}</span>`:esc(c.replace('Estados Unidos','EE. UU.'))};
+let scanDown=false,scanFull=localStorage.getItem('scanFull')==='1';
+const tone=l=>l==='Mucha'?'var(--down)':l==='Media'?'var(--warn)':l==='Poca'?'var(--up)':'var(--dim)';
+const otone=l=>l==='Mucho'?'var(--down)':l==='Medio'?'var(--warn)':'var(--up)';
+const redgreen=(r,g,mini)=>r+g?`<div class="split ${mini?'mini':''}" ${mini?`data-tip="Cierra roja: ${r}\nCierra verde: ${g}"`:''}>${r?`<i class="r" style="flex:${r}"></i>`:''}${g?`<i class="g" style="flex:${g}"></i>`:''}</div>`:'';
+async function showScan(quiet){
+  cur='';nav('scan');const id=++run;clearTimeout(scanTimer);
+  if(quiet!==true&&scanData){renderScan(id);if(scanTop)scrollTo(0,scanTop);if(Date.now()/1000-scanData.read<100)return;quiet=true}  // lo ultimo leido, al instante; si es viejo, se relee por detras
+  if(quiet!==true)$('#main').innerHTML='<section class="w3"><h2>Scanner de smallcaps</h2><p class="dim">Leyendo todo Nasdaq, NYSE y NYSE American. Unos 15 segundos; la primera vez, unos 40…</p></section>';
+  else if($('#again'))$('#again').textContent='Actualizando…';
+  try{scanData=await api('/api/screener')}catch(e){if(id===run){if(quiet===true&&$('#again')){$('#again').textContent='No se pudo actualizar. Reintentar';scanTimer=setTimeout(()=>{if(id===run)showScan(true)},6e4)}else $('#main').innerHTML=`<section class="w3 err">${esc(e.message)}</section>`}return}
+  if(id===run){const y=scrollY;renderScan(id);if(quiet===true)scrollTo(0,y)}
+}
+function renderScan(id){
+  const S0=scanData,view=scanView||(S0.state==='closed'?'regular':S0.state),reg=view==='regular',ngt=view==='night',mk=reg?'vmin':ngt?'nmin':'bmin',day0=S0.dates[view];
+  const inp=(i,l)=>`<label class="dim">${l} <input id="${i}" type="number" step="any" value="${scanF[i]}"></label>`;
+  const ny=(s,o)=>new Date(s*1000).toLocaleString('es-ES',{timeZone:'America/New_York',...o}),hm=s=>ny(s,{hour:'2-digit',minute:'2-digit'});
+  const nyday=s=>new Date(s*1000).toLocaleDateString('en-CA',{timeZone:'America/New_York'}),k0=S0.clock?.[view],live=S0.state===view,next=k0&&S0.read<k0[0];
+  const long=day0?new Date(day0+'T12:00:00Z').toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}):'';
+  const old=day0&&day0<nyday(S0.read),wait=next?(nyday(k0[0])===nyday(S0.read)?`El de hoy empieza a las ${hm(k0[0])}.`:`El próximo empieza el ${ny(k0[0],{weekday:'long',day:'numeric',month:'long'})} a las ${hm(k0[0])}.`):'';
+  const head=ngt&&!live?'La sesión nocturna va de las 20:00 a las 4:00, de domingo a jueves por la noche.'+(day0?' Esta es la última que leyó la app.':' La fuente solo la da mientras está en marcha.'):live?(old?'En marcha, pero la fuente aún no da operaciones de hoy. Lo que ves es de la sesión anterior.':'En marcha ahora. Se actualiza solo cada 2 minutos.'):`${old?'No es de hoy: es la última sesión que hubo.':'Terminado.'} ${wait}`;
+  $('#main').innerHTML=`<section class="w3"><div class="row" style="justify-content:space-between"><h1 class="title">Scanner</h1><button id="again">Actualizar</button></div>
+  <div class="tabs" style="margin:20px 0 0" id="sv">${Object.entries(VIEWS).map(([k,n])=>`<button data-v="${k}" aria-selected="${k===view}">${n}${S0.state===k?' <i class="live"></i>':''}</button>`).join('')}</div>
+  <p style="margin:24px 0 4px;font-size:19px"><b>${VIEWS[view]} del ${long||'día sin datos'}</b></p>
+  <p class="${old?'warnt':'dim'}" style="margin:0 0 4px">${head}</p>
+  <p class="dim" style="margin:0 0 28px">Horas de Nueva York. Leído a las ${hm(S0.read)}. ${num(S0.counts[view]||0)} valores con operaciones de ${num(S0.scanned)}.${S0.failed?` Fallaron unos ${S0.failed}.`:''}</p>
+  <div class="row" style="gap:10px 36px;margin-bottom:22px"><div class="seg" id="sdir"><button data-d="0" class="${scanDown?'':'on'}">Más suben</button><button data-d="1" class="${scanDown?'on':''}">Más bajan</button></div><div class="seg" id="smode"><button data-m="0" class="${scanFull?'':'on'}">Lista rápida</button><button data-m="1" class="${scanFull?'on':''}">Con dilución y float</button></div></div>
+  <div class="row filters">${inp('pmin','Precio de')}${inp('pmax','a')}${inp('cmin','Cambio mínimo %')}${inp(mk,reg?'Volumen mínimo':ngt?'Volumen previo mínimo':'Actividad mínima')}<label><input type="checkbox" id="o70" ${only70?'checked':''}> Solo ${reg&&!scanDown?'gap':scanDown?'bajada':'subida'} del 70% o más</label></div>
+  <div class="scroll" style="max-height:none;margin-top:28px"><table id="st"></table></div>
+  <p class="note">Se muestran los ${scanFull?30:100} primeros.${reg?'':ngt?' <b>De noche se negocia muy poco</b> y la fuente no da el volumen: una subida puede venir de una sola operación pequeña. El precio puede variar algo respecto a otras plataformas.':' <b>La fuente no da el volumen fuera de horario.</b> Actividad es en cuántos tramos de 5 minutos hubo operaciones: con pocos, el precio puede venir de una sola operación pequeña. Mira el volumen en tu bróker antes de operar.'} El catalizador sale de titulares de los últimos 5 días o, si no hay, del último documento en la SEC; no prueba la causa del movimiento. ${view==='pre'||ngt?'El cambio va sobre el cierre anterior y Sesión previa es lo que hizo ese día.':view==='post'?'El cambio va sobre el cierre de las 16:00 y Sesión es lo que hizo ese día.':'Post es el cambio fuera de horario sobre el cierre.'} País es el de la sede declarada a la SEC: una empresa china puede declarar otra sede, así que mira también el aviso de filiales en la ficha. Split: la fuente mezcla precios de antes y después, y la app los ha pasado a la misma escala. Float estimado; el signo ? marca datos de acciones probablemente desfasados. Rojo y verde: cómo cerró respecto a la apertura en los días con gap del 20% o más, en 5 años. Overhead: acciones nuevas que pueden salir, en % de las actuales, y volumen del último año negociado por encima del precio; Sin lista no significa que no haya. Dilución va de 0 a 100 con reglas fijas, que ves en la ficha. Caja: meses que aguanta hoy al ritmo de gasto declarado. Resultado: último trimestre o año declarado.</p></section>`;
+  let pass=0,timer;
+  const s1=x=>x.regular?`<span class="${cls(x.regular.change)}">${pc(x.regular.change)}</span>`:'<span class="dim">s/d</span>';
+  const P=v=>v==null?'<span class="dim">s/d</span>':price(v),C=v=>`<span class="${cls(v)}">${pc(v)}</span>`;
+  const COLS=[['Precio',x=>`<b>${P(x.price)}</b>`],['Cambio',x=>`<b>${C(x.change)}</b>`],[view==='post'?'Cierre 16:00':'Cierre previo',x=>P(x.base)],
+    ...ngt?[]:[['Máximo',x=>P(x.high)],['Mínimo',x=>P(x.low)]],
+    ...reg?[['Máx. %',x=>C(x.max)],['Volumen',x=>num(x.volume)]]:[...ngt?[]:[['Actividad',x=>`${x.bars} tramos`],['Última',x=>hm(x.time)]],[view==='post'?'Sesión':'Sesión previa',x=>s1(x)],[view==='post'?'Volumen sesión':'Volumen previo',x=>x.regular?num(x.regular.volume):P()]]];
+  const quick=a=>{$('#st').innerHTML=`<thead><tr><th>Empresa</th><th data-tip="País de la sede declarada a la SEC">País</th>${COLS.map(c=>`<th class="n">${c[0]}</th>`).join('')}</tr></thead><tbody>${a.map(x=>`<tr data-go="${esc(x.ticker)}" id="r-${esc(x.ticker)}"><td><button data-go="${esc(x.ticker)}">${esc(x.ticker)}</button>${x.split?' <span class="badge warn" data-tip="Split reciente o inminente: cifras pasadas a la misma escala.">Split</span>':''} <small class="dim">${esc(x.name.slice(0,30))}</small></td><td data-k="pais">${land(x.ticker)}</td>${COLS.map(c=>`<td class="n">${c[1](x)}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${COLS.length+2}">Ningún valor cumple los filtros.</td></tr>`}</tbody>`;$('#st').classList.toggle('quick',true);lands(a.map(x=>x.ticker).filter(t=>!(t in LAND)))};
+  const lands=async q=>{const me=pass;for(;q.length&&me===pass&&$('#st');){  // de diez en diez, para no saturar a la SEC
+    const g=q.splice(0,10);let r;try{r=await api('/api/countries?t='+g.map(encodeURIComponent).join(','))}catch{return}
+    for(const t of g){if(r[t])LAND[t]=r[t];const c=document.getElementById('r-'+t)?.querySelector('[data-k=pais]');if(c)c.innerHTML=r[t]?land(t):'<span class="dim">s/d</span>'}
+  }};
+  const draw=async()=>{
+    const me=++pass,v=i=>+$('#'+i).value||0,a=S0.rows.filter(x=>x[view]).map(x=>({...x,...x[view]})).filter(x=>x.price>=v('pmin')&&x.price<=v('pmax')&&(scanDown?-x.change>=(only70?70:Math.max(1,v('cmin'))):only70?(reg?x.max:x.change)>=70:x.change>=Math.max(1,v('cmin')))&&(reg?x.volume>=v('vmin'):ngt?(x.regular?.volume||0)>=v('nmin'):x.bars>=v('bmin'))).sort((p,q)=>scanDown?p.change-q.change:q.change-p.change).slice(0,scanFull?30:100);
+    if(!scanFull){quick(a);return}
+    $('#st').innerHTML=`<thead><tr><th>Empresa</th><th>Catalizador</th><th class="n">Precio</th><th class="n">${reg?'Gap / Post':view==='pre'||ngt?'Máximo / Sesión previa':'Máximo / Sesión'}</th><th class="n">${reg?'Volumen':ngt?'Volumen previo':'Actividad'}</th><th class="n">Market cap / Float</th><th>Dilución</th><th>Overhead</th><th>Caja</th><th>Resultado</th><th>Roja / verde</th></tr></thead><tbody>`+(a.map(x=>`<tr data-go="${esc(x.ticker)}" id="r-${esc(x.ticker)}"><td><button data-go="${esc(x.ticker)}">${esc(x.ticker)}</button> <span data-k="co"></span>${x.split?' <span class="badge warn" data-tip="Split reciente o inminente: precio, cambio y volumen pasados a la misma escala. Las acciones pueden seguir en la antigua.">Split</span>':''}<div class="co" title="${esc(x.name)}"><small class="dim">${esc(x.name)}</small></div></td><td data-k="cat" style="max-width:150px"></td><td class="n"><b>${price(x.price)}</b><br><span class="${cls(x.change)}">${pc(x.change)}</span></td><td class="n">${reg?'<span data-k="gap"></span><br><span data-k="ext"></span>':`${x.max==null?'<span class="dim">s/d</span>':`<span class="${cls(x.max)}">${pc(x.max)}</span>`}<br>${s1(x)}`}</td><td class="n">${reg?`${num(x.volume)}<br><span class="dim" data-k="rv"></span>`:ngt?num(x.regular?.volume):`${x.bars} tramos<br><small class="dim">última ${hm(x.time)}</small>`}</td><td class="n"><span data-k="cap"></span><br><span class="dim" data-k="fl"></span></td><td data-k="dil" class="dim">…</td><td data-k="oh"></td><td data-k="cash"></td><td data-k="net"></td><td data-k="rg"></td></tr>`).join('')||'<tr><td colspan="11">Ningún valor cumple los filtros.</td></tr>')+'</tbody>';
+    const queue=a.map(x=>x.ticker),by=Object.fromEntries(a.map(x=>[x.ticker,x]));
+    const work=async()=>{while(queue.length&&me===pass&&id===run){
+      const k=queue.shift(),row=()=>document.getElementById('r-'+k);let m;
+      try{m=await api('/api/mini?t='+encodeURIComponent(k))}catch(e){m={error:e.message}}
+      if(me!==pass||id!==run||!row())return;
+      const set=(c,h)=>row().querySelector(`[data-k=${c}]`).innerHTML=h,na='<span class="dim">s/d</span>';
+      if(reg&&only70&&!scanDown&&m.gap!=null&&m.gap<70){row().remove();if(!$('#st tbody').children.length)$('#st tbody').innerHTML='<tr><td colspan="11">Ningún valor abrió con un gap del 70% o más en la última sesión.</td></tr>';continue}
+      set('cat',cat(m.catalyst)+(m.catalyst?`<br><small class="dim" title="${esc(m.catalyst.title)}" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(m.catalyst.title)}</small>`:''));
+      if(reg){set('gap',m.gap==null?na:`<span class="${cls(m.gap)}">${pc(m.gap)}</span>`);set('ext',m.ext==null?'':`<span class="${cls(m.ext)}" data-tip="Fuera de horario, sobre el cierre">${pc(m.ext)}</span>`);set('rv',m.relvol?m.relvol.toLocaleString('es-ES',{maximumFractionDigits:1})+'x':na)}
+      const d=(m.foreign||m.old)&&!m.doubt?'<span class="lv media" data-tip="Las acciones se declararon hace más de 4 meses o vienen de un informe anual extranjero: pueden estar desfasadas."><i style="margin:0 0 0 6px"></i> ?</span>':m.doubt?'<span class="lv media" data-tip="'+(m.partial?'La SEC no dejó leer algún documento: vuelve a cargar en unos minutos. Si no, es un d':'D')+'ato dudoso: en la última sesión se negociaron más de 20 veces las acciones declaradas en el último informe. Puede haber acciones nuevas aún sin declarar."><i style="margin:0 0 0 6px"></i> ?</span>':'';
+      const X=by[k],scale=reg||!X.regular?1:X.price/X.regular.price;set('cap',m.cap?full(m.cap*scale)+d:na);set('fl',m.float?full(m.float)+d:na);
+      set('dil',m.score==null?na:m.level[0]==='S'?'<span class="dim">Faltan datos</span>':`${m.level} <span class="dim">${m.score}</span><div class="bar"><i style="width:${Math.max(4,m.score)}%;background:${tone(m.level)}"></i></div>`);
+      set('cash',m.left!=null?`${mes(m.left)} meses<div class="bar"><i style="width:${Math.max(4,Math.min(100,m.left/24*100))}%;background:var(--${m.left<6?'down':m.left<12?'warn':'up'})"></i></div>`:m.burns===false?'Genera caja<div class="bar"><i style="width:100%;background:var(--up)"></i></div>':na);
+      set('net',m.net==null?na:m.net<0?`<span class="down">Pierde ${num(-m.net)}${m.unit==='USD'?'':' '+esc(m.unit)}</span>`:`<span class="up">Gana ${num(m.net)}${m.unit==='USD'?'':' '+esc(m.unit)}</span>`);
+      set('rg',m.gaps?`${m.red} / ${m.green}${redgreen(m.red,m.green,1)}`:'<span class="dim">Sin gaps</span>');
+      set('co',m.china==='sede'?`<span class="badge">${esc(m.country)}</span>`:m.china==='filiales'?'<span class="badge warn">Filiales China</span>':`<small class="dim">${esc((m.country||'').replace('Estados Unidos','EE. UU.'))}</small>`);
+      const tr=m.trapped==null?'':`${m.trapped.toFixed(0)}% atrapado`;
+      set('oh',(m.supply==null?'<span class="dim">Sin lista</span><br>':`${m.supply_level} <span class="dim">${full(m.supply)}%</span><div class="bar"><i style="width:${Math.max(4,Math.min(100,m.supply))}%;background:${otone(m.supply_level)}"></i></div>`)+`<small class="dim">${tr}</small>`);
+    }};
+    for(let i=0;i<5;i++)work();
+  };
+  ['pmin','pmax','cmin',mk].forEach(i=>$('#'+i).oninput=()=>{scanF[i]=$('#'+i).value;clearTimeout(timer);timer=setTimeout(draw,400)});$('#o70').onchange=e=>{only70=e.target.checked;draw()};$('#again').onclick=()=>showScan(true);document.querySelectorAll('#sdir button').forEach(b=>b.onclick=()=>{scanDown=b.dataset.d==='1';renderScan(++run)});document.querySelectorAll('#smode button').forEach(b=>b.onclick=()=>{scanFull=b.dataset.m==='1';localStorage.setItem('scanFull',scanFull?'1':'0');renderScan(++run)});document.querySelectorAll('#sv button').forEach(b=>b.onclick=()=>{scanView=b.dataset.v===(S0.state==='closed'?'regular':S0.state)?'':b.dataset.v;renderScan(++run)});draw();
+  // en marcha: relee cada 2 minutos; con el mercado parado, al empezar la siguiente sesion
+  clearTimeout(scanTimer);const start=Object.values(S0.clock||{}).map(q=>q[0]).filter(q=>q>S0.read).sort((p,q)=>p-q)[0];
+  const again=()=>{if(id!==run)return;if(document.hidden||$('#main').contains(document.activeElement)&&document.activeElement.tagName==='INPUT'){scanTimer=setTimeout(again,15e3);return}showScan(true)};
+  const ms=S0.state!=='closed'?12e4:start?Math.max(6e4,(start-Date.now()/1000+330)*1e3):0;if(ms&&ms<2e9)scanTimer=setTimeout(again,ms);
+}
+const go=h=>{if(location.hash.slice(1)!==h)history.pushState(null,'',h?'#'+h:location.pathname)};
+$('#scan').onclick=()=>{go('');showScan()};
+addEventListener('popstate',()=>{const t=location.hash.slice(1);/^[A-Z0-9][A-Z0-9.\-]{0,9}$/.test(t)?load(t):showScan()});
+
+/* ---------- Estado de los datos ---------- */
+const HST={bien:['Bien','var(--up)'],aviso:['Aviso','var(--warn)'],mal:['Falla','var(--down)']};
+let hs=null;
+async function checkHealth(){
+  let r;for(let i=0;i<3&&!r;i++){if(i)await new Promise(f=>setTimeout(f,1500));r=await api('/api/health').catch(e=>i<2?null:{e})}
+  if(!r.e)hs=r;else{const e=r.e;hs={state:'mal',checks:[{name:'App',source:'Este ordenador',state:'mal',detail:e.message}],time:''};setTimeout(checkHealth,6e4)}
+  $('#health i').style.background=HST[hs.state][1];$('#health').dataset.tip={bien:'Todas las fuentes responden bien',aviso:'Hay un aviso sobre los datos',mal:'Algo falla: no te fíes hasta mirarlo'}[hs.state];
+  $('#hbar').innerHTML=hs.state==='mal'?`<p class="err"><b>Ojo con los datos:</b> ${hs.checks.filter(c=>c.state==='mal').map(c=>esc(c.name.toLowerCase()+': '+c.detail)).join(' ')}</p>`:'';
+}
+async function showHealth(){
+  cur='';nav('health');const id=++run;$('#main').innerHTML='<section class="w3">Comprobando cada fuente…</section>';
+  await checkHealth();if(id!==run)return;
+  $('#main').innerHTML=`<section class="w3"><div class="row" style="justify-content:space-between"><h1 class="title">${{bien:'Todo en orden',aviso:'Hay un aviso',mal:'Algo falla'}[hs.state]}</h1><button id="hagain">Comprobar ahora</button></div><p class="dim" style="margin:12px 0 28px">Comprobado: ${esc(hs.time)}. Se repite solo cada 30 minutos con la app abierta.</p>
+  <div class="scroll" style="max-height:none"><table><tr><th>Qué se comprueba</th><th>Estado</th><th>Detalle</th><th>Fuente</th></tr>${hs.checks.map(c=>`<tr><td><b>${esc(c.name)}</b></td><td><span class="lv"><i style="background:${HST[c.state][1]}"></i>${HST[c.state][0]}</span></td><td>${esc(c.detail)}</td><td class="dim">${esc(c.source)}</td></tr>`).join('')}</table></div>
+  <p class="note">Esto prueba que las fuentes responden, que están al día y que la app sigue leyendo bien un documento de respuesta conocida. No prueba que cada cifra de cada ticker sea correcta. En la ficha, mira la antigüedad de cada dato y abre el documento de la SEC antes de arriesgar dinero.</p></section><section class="w3" id="cmp"></section>`;
+  $('#hagain').onclick=showHealth;showContrast(id);
+}
+/* Contraste con otras plataformas */
+const CF=[['shares','Acciones'],['float','Float'],['cash','Caja estimada hoy']],near=(a,b)=>a!=null&&Math.abs(a/b-1)<=.05;
+const readNum=v=>{ // admite 26.33M, 26,33 M, 1.195.398, 1,195,398 y 450K
+  v=v.trim().toUpperCase().replace(/[$\s]/g,'');if(!v)return null;
+  const m=v.match(/^([\d.,]+)(K|M|B|MIL)?$/);if(!m)return NaN;
+  let n=m[1];const seps=n.match(/[.,]/g)||[];
+  if(!m[2]&&/^\d{1,3}([.,]\d{3})+$/.test(n))n=n.replace(/[.,]/g,'');
+  else if(seps.length>1){const i=Math.max(n.lastIndexOf('.'),n.lastIndexOf(','));n=n.slice(0,i).replace(/[.,]/g,'')+'.'+n.slice(i+1)}
+  else n=n.replace(',','.');
+  return +n*({K:1e3,MIL:1e3,M:1e6,B:1e9}[m[2]]||1);
+};
+async function showContrast(id){
+  let d;try{d=await api('/api/contrasts')}catch(e){return}
+  if(id!==run||!$('#cmp'))return;
+  const rate=(rows,k)=>{const v=rows.filter(r=>r.theirs[k]!=null);return v.length?`${Math.round(v.filter(r=>near(r.ours[k],r.theirs[k])).length/v.length*100)}% <small class="dim">${v.length} ${v.length===1?'caso':'casos'}</small>`:'<span class="dim">Sin casos</span>'};
+  $('#cmp').innerHTML=`<h2 style="font-size:22px;margin-bottom:6px">Contraste con otras plataformas</h2><p class="dim" style="margin-bottom:20px">Copia lo que ves en ellas y la app guarda en cuántos casos coincide, con un margen del 5%. Con menos de 30 casos, el porcentaje dice poco.</p>
+  <form class="row filters" id="cmpf"><label class="dim">Ticker <input name="ticker" maxlength="10" required style="width:90px;text-transform:uppercase"></label><label class="dim">Plataforma <select name="source">${d.sources.map(s=>`<option>${esc(s)}</option>`).join('')}</select></label>${CF.map(([k,l])=>`<label class="dim">${l}${k==='cash'?' (USD)':''} <input name="${k}" placeholder="${{shares:'26.33M',float:'1.2M',cash:'36.8M'}[k]}" style="width:110px"></label>`).join('')}<button class="solid">Comparar</button></form><p class="err" id="cmpe" role="alert" style="min-height:24px;margin-top:8px"></p>
+  <div class="scroll" style="max-height:none"><table><tr><th>Plataforma</th>${CF.map(c=>`<th>${c[1]} coincide</th>`).join('')}</tr>${d.sources.slice(0,3).concat(d.rows.some(r=>r.source==='Otra')?['Otra']:[]).map(s=>`<tr><td><b>${esc(s)}</b></td>${CF.map(([k])=>`<td>${rate(d.rows.filter(r=>r.source===s),k)}</td>`).join('')}</tr>`).join('')}</table></div>
+  ${d.rows.length?`<h3>Comparaciones guardadas</h3><div class="scroll" style="max-height:520px"><table><tr><th>Fecha</th><th>Ticker</th><th>Plataforma</th>${CF.map(c=>`<th>${c[1]}: ellos / app</th>`).join('')}<th></th></tr>${d.rows.slice().reverse().map(r=>`<tr><td>${r.day}</td><td><b>${esc(r.ticker)}</b></td><td>${esc(r.source)}</td>${CF.map(([k])=>`<td>${r.theirs[k]==null?'':`<span class="lv"><i style="background:var(--${near(r.ours[k],r.theirs[k])?'up':'down'})"></i>${full(r.theirs[k])} / ${r.ours[k]==null?'sin dato':full(r.ours[k])}</span>`}</td>`).join('')}<td><button data-cdel="${r.id}" aria-label="Borrar comparación de ${esc(r.ticker)}">Borrar</button></td></tr>`).join('')}</table></div>`:''}`;
+  const send=async b=>{try{await api('/api/contrasts',{method:'POST',body:JSON.stringify(b)});if(id===run)showContrast(id)}catch(e){if($('#cmpe'))$('#cmpe').textContent=e.message}};
+  $('#cmpf').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),b={ticker:f.get('ticker'),source:f.get('source')};for(const[k,l]of CF){const n=readNum(f.get(k));if(Number.isNaN(n)){$('#cmpe').textContent=`No entiendo la cifra de ${l.toLowerCase()}. Escríbela como 26.33M o 26.330.471.`;return}if(n)b[k]=n}$('#cmpe').textContent='Comparando…';send(b)};
+  $$('[data-cdel]').forEach(b=>b.onclick=()=>send({delete:+b.dataset.cdel}));
+}
+$('#health').onclick=showHealth;
+
+/* ---------- Estudio de gaps ---------- */
+let study=null,sg=70;
+async function showGaps(){
+  cur='';nav('gapnav');const id=++run;
+  $('#main').innerHTML='<section class="w3">Cargando el estudio…</section>';
+  const poll=async()=>{
+    let s;try{s=await api('/api/gapstudy')}catch(e){if(id===run)$('#main').innerHTML=`<section class="w3 err">${esc(e.message)}</section>`;return}
+    if(id!==run)return;
+    if(s.running){$('#main').innerHTML=`<section class="w3"><h2>Estudio de gaps</h2><p>Descargando dos años de precios: ${s.done} de ${s.total||'…'} valores. Tarda unos dos minutos.</p><div class="bar" style="width:100%;margin-top:12px"><i style="width:${s.total?s.done/s.total*100:0}%;background:var(--acc)"></i></div></section>`;setTimeout(poll,1500);return}
+    study=s.data;
+    if(!study){$('#main').innerHTML=`<section class="w3"><h2>Estudio de gaps</h2><p>Aún no hay datos.</p>${s.error?`<p class="err">${esc(s.error)}</p>`:''}<p style="margin-top:12px"><button class="solid" id="runst">Hacer el estudio</button></p></section>`}else drawStudy();
+    if($('#runst'))$('#runst').onclick=async()=>{$('#runst').disabled=true;try{await api('/api/gapstudy',{method:'POST'})}catch(e){}poll()};
+  };poll();
+}
+const med=a=>{const b=a.slice().sort((x,y)=>x-y),n=b.length;return n?(n%2?b[n>>1]:(b[n/2-1]+b[n/2])/2):null};
+function drawStudy(){
+  const all=study.events,ev=all.filter(x=>x.gap>=sg),red=ev.filter(x=>x.close<0).length,grn=ev.filter(x=>x.close>0).length,nx=ev.filter(x=>x.next!=null);
+  const bk=[[20,50],[50,70],[70,100],[100,200],[200,1/0]].map(([a,b])=>{const e=all.filter(x=>x.gap>=a&&x.gap<b);return[b===1/0?a+'% o más':a+' a '+b+'%',e.length,e.length?e.filter(x=>x.close<0).length/e.length*100:0]});
+  const f=(k,v,n)=>`<div><dt>${k}</dt><dd>${v}<small>${n||''}</small></dd></div>`;
+  $('#main').innerHTML=`<div class="w3 row" style="justify-content:space-between"><div><h1 class="title">Gaps del ${sg}% o más</h1><p class="dim" style="margin-top:12px">${study.stocks} smallcaps, últimos dos años. Actualizado: ${esc(study.made)}.</p></div><div class="row"><span class="seg">${[20,50,70,100].map(v=>`<button data-sg="${v}" class="${v===sg?'on':''}">${v}%</button>`).join('')}</span><button id="runst">Actualizar estudio</button></div></div>
+  <section class="w2"><h2>¿Cómo cierran el día?</h2><div class="big"><span class="down">${ev.length?(red/ev.length*100).toFixed(0):0}% cierra en rojo</span></div><div style="margin:14px 0 8px">${redgreen(red,grn)}</div><div class="key"><span><i class="r"></i>Roja <b>${red}</b></span><span><i class="g"></i>Verde <b>${grn}</b></span></div><p class="note">Rojo: cierra por debajo de su precio de apertura. ${ev.length} casos.</p></section>
+  <section><h2>% en rojo según el tamaño del gap</h2>${bk.map(([l,n,v])=>`<div style="display:grid;grid-template-columns:92px 1fr 40px;gap:8px;align-items:center;margin-bottom:9px" data-tip="${n} casos"><span class="dim">${l}</span><div style="background:var(--line);border-radius:4px;height:14px"><i style="display:block;height:100%;width:${v}%;background:var(--down);border-radius:4px"></i></div><b class="n">${v.toFixed(0)}%</b></div>`).join('')}</section>
+  <dl class="stats w3">${f('Máximo tras abrir',pc(med(ev.map(x=>x.high))),'Mediana')}${f('Mínimo tras abrir',pc(med(ev.map(x=>x.low))),'Mediana')}${f('Cierre tras abrir',pc(med(ev.map(x=>x.close))),'Mediana')}${f('Vuelve al cierre previo',ev.length?(ev.filter(x=>x.filled).length/ev.length*100).toFixed(0)+'%':'','En el mismo día')}${f('Día siguiente en rojo',nx.length?(nx.filter(x=>x.next<0).length/nx.length*100).toFixed(0)+'%':'',nx.length+' casos')}</dl>
+  <section class="w3"><h2>Casos más recientes</h2><div class="scroll" style="max-height:560px"><table><thead><tr><th>Fecha</th><th>Ticker</th><th class="n">Gap</th><th class="n">Apertura</th><th class="n">Máximo</th><th class="n">Mínimo</th><th class="n">Cierre</th><th class="n">Volumen</th><th class="n">Día siguiente</th></tr></thead><tbody>${ev.slice(0,150).map(y=>`<tr><td>${y.date}</td><td><button data-go="${esc(y.ticker)}" style="border:0;padding:0;font:700 18px/1.1 var(--num)">${esc(y.ticker)}</button></td><td class="n">${pc(y.gap)}</td><td class="n">${price(y.open)}</td><td class="n">${pc(y.high)}</td><td class="n">${pc(y.low)}</td><td class="n ${cls(y.close)}">${pc(y.close)}</td><td class="n">${num(y.volume)}</td><td class="n ${cls(y.next)}">${pc(y.next)}</td></tr>`).join('')}</tbody></table></div>
+  <p class="note">Máximo, mínimo y cierre se miden desde la apertura; los precios están ajustados por splits. Solo incluye valores que cotizan hoy en Nasdaq CM y NYSE American: faltan los excluidos de bolsa, que suelen haber ido peor. Que cierre en rojo no significa que un corto gane: el máximo del día puede sacarte antes.</p></section>`;
+  $$('[data-sg]').forEach(b=>b.onclick=()=>{sg=+b.dataset.sg;drawStudy()});
+  $('#runst').onclick=async()=>{try{await api('/api/gapstudy',{method:'POST'});showGaps()}catch(e){}};
+}
+$('#gapnav').onclick=showGaps;
+
+/* ---------- Ficha del ticker ---------- */
+let liveTimer=0;
+// ficha abierta: precio cada minuto y, cada dos, si la empresa ha presentado algo nuevo
+function follow(t,id){
+  let n=0;liveTimer=setInterval(async()=>{
+    if(id!==run){clearInterval(liveTimer);return}
+    if(document.hidden)return;
+    const q=encodeURIComponent(t),d=await api('/api/quote?t='+q).catch(()=>null);
+    if(id!==run)return;
+    if(d&&$('#px')){const x=d.quote,last=S?.shares_history.at(-1);$('#px').innerHTML=pxHtml(x);$('#pxt').textContent=x.time;if($('#cap')&&last)$('#cap').textContent=full(x.price*last.adjusted)}
+    if(++n%2||!S)return;
+    const s=await api('/api/sec?t='+q).catch(()=>null),f=s?.latest[0];
+    if(id===run&&f&&f.url!==S.latest[0]?.url&&$('#newdoc'))$('#newdoc').innerHTML=`<div class="w3 alert warn"><span class="badge warn">NUEVO EN LA SEC</span><div>${esc(t)} acaba de presentar un ${link(f.url,f.form+' del '+f.date)}. Las cifras de esta ficha son de antes. <button data-go="${esc(t)}">Recargar ficha</button></div></div>`;
+  },6e4);
+}
+const pxHtml=x=>`<small class="${cls(x.change)}">${pc(x.change)}</small> ${price(x.price)}`;
+async function load(t){
+  if($('#st')&&!cur)scanTop=scrollY;
+  cur=t;nav('');const id=++run;S=Q=null;clearTimeout(scanTimer);clearInterval(liveTimer);go(t);$('#t').value=t;scrollTo(0,0);
+  $('#main').innerHTML=`<section class="w3">Consultando ${esc(t)} en la SEC y en el mercado…</section>`;
+  const q=encodeURIComponent(t),quote=api('/api/quote?t='+q);
+  quote.then(d=>{if(id===run&&!S&&!$('#px'))$('#main').innerHTML=`<div class="w3 hero"><div><h1>${esc(t)}</h1><p class="dim">Leyendo sus documentos en la SEC. La primera vez tarda unos segundos…</p></div><div class="side"><div class="px">${pxHtml(d.quote)}</div><p class="dim">${esc(d.quote.time)}, hora local</p></div></div>`}).catch(()=>{});
+  const [s,m]=await Promise.allSettled([api('/api/sec?t='+q),quote]);
+  if(id!==run)return;
+  S=s.value;Q=m.value;
+  if(!S&&!Q){$('#main').innerHTML=`<section class="w3 err">${esc(s.reason.message)}<br>${esc(m.reason.message)}</section>`;return}
+  const x=Q?.quote,last=S?.shares_history.at(-1),fresh=last&&Date.now()-new Date(last.date)<4e2*864e5,fe=S?.float_est;
+  const why=!last?'':S.partial?'ficha incompleta':x?.volume>20*last.adjusted?'el volumen no cuadra':Date.now()-new Date(last.date)>120*864e5?'dato antiguo':'';
+  const sure=last?`<span class="lv ${why?'media':''}"><i style="${why?'':'background:var(--up)'}"></i>${why?'Compruébalo: '+why:'Dato reciente'}</span>`:'';
+  const st=(k,v,n)=>`<div><dt>${k}</dt><dd>${v||'<span class="dim">Sin dato</span>'}<small>${esc(n||'')}</small></dd></div>`;
+  $('#main').innerHTML=`
+  <div class="w3 hero"><div><h1>${esc(t)}</h1><p>${esc(S?.name||'')}</p><p class="dim"><span id="sec">${esc(S?.sector||'')}</span><br>${esc([S?.country,S?.exchange||x?.exchange].filter(Boolean).join(', '))}</p><p id="cat"></p></div>
+  <div class="side">${x?`<div class="px" id="px">${pxHtml(x)}</div><p class="dim"><span id="pxt">${esc(x.time)}</span>, hora local<br><span id="ext"></span></p>`:`<p class="err">${esc(m.reason.message)}</p>`}
+  <p class="row"><button id="save">${list.includes(t)?'En tu lista':'Guardar en lista'}</button>${S?link('https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK='+S.cik,'EDGAR'):''}${link('https://finance.yahoo.com/quote/'+q,'Yahoo Finance')}${link('https://finviz.com/quote.ashx?t='+q,'Finviz')}</p></div></div>
+  <div class="w3" id="newdoc" style="display:contents"></div>
+  ${(S?.warnings||[]).concat(S?[]:[s.reason.message]).map(w=>`<p class="w3 err">${esc(w)}</p>`).join('')}
+  ${last&&x?.volume>20*last.adjusted?`<p class="w3 err">Market cap y float dudosos: en la última sesión se negociaron ${Math.round(x.volume/last.adjusted)} veces las acciones declaradas el ${last.date}. Puede haber muchas acciones nuevas aún sin declarar.</p>`:''}
+  ${last&&/^(20|40)-F/.test(last.form)&&!S.shares_source&&!S.ads?'<p class="w3 dim">Empresa extranjera con informe anual: las acciones pueden ser antiguas o contar acciones ordinarias en vez de ADR. En ese caso el market cap sale mal.</p>':''}
+  ${S?.china?`<div class="w3 alert ${S.china.kind==='sede'?'':'warn'}"><span class="badge ${S.china.kind==='sede'?'':'warn'}">${{sede:'CHINA',filiales:'VÍNCULO CON CHINA'}[S.china.kind]||'SIN COMPROBAR'}</span><div>${esc(S.china.detail)} ${S.china.url?link(S.china.url,'Ver documento'):''}${S.china.kind==='sede'||S.china.kind==='filiales'?'<br><span class="dim">Para un inversor extranjero suele ser más difícil comprobar las cuentas y reclamar legalmente.</span>':''}</div></div>`:''}
+  ${S?.ads?`<p class="w3 dim">Cotiza como ADR: cada ADR equivale a ${full(S.ads)} acciones ordinarias. Acciones, float y market cap están convertidos a ADR.</p>`:''}
+  ${anatomy()}
+  <dl class="stats w3">
+    ${st('Market cap',fresh&&x?.price?`<span id="cap">${full(x.price*last.adjusted)}</span>`:'',fresh?'USD, acciones a '+last.date:'')}
+    ${st('Float estimado',fe&&full(fe.shares),fe?pc(fe.shares/last.adjusted*100).replace('+','')+' de las acciones'+(fe.partial?'. Es un máximo: no hay tabla de directivos':fe.big?.length&&fe.wide?`. Sin restar a los grandes accionistas: ${full(fe.wide)}`:'')+(p=>p?`. Ojo: ${full(p.shares)} más ya pueden venderse`:'')(fe.parts?.find(p=>p.free)):'Sin base para calcularlo')}
+    ${st('Acciones en circulación',last&&full(last.adjusted),last?`${last.form}, a ${last.date}`:'').replace('</small></dd>',`</small><small>${sure}</small></dd>`)}
+    ${st('Gap de la última sesión',Q?.gap!=null&&`<span class="${cls(Q.gap)}">${pc(Q.gap)}</span>`,'Apertura sobre cierre previo')}
+    ${st('Volumen',x&&full(x.volume),x?.avg_volume?(x.volume/x.avg_volume).toLocaleString('es-ES',{maximumFractionDigits:1})+'x la media de 20 días'+(fe?', '+(x.volume/fe.shares).toLocaleString('es-ES',{maximumFractionDigits:1})+'x el float':''):'')}
+    ${st('Rango de 52 semanas',x&&price(x.low52),x?'a '+price(x.high52):'')}
+  </dl>
+  ${S?.shares_source?`<p class="w3 note" style="margin-top:-28px">Acciones leídas del texto de un ${link(S.shares_source.url,S.shares_source.form+' del '+S.shares_source.filed)}, más reciente que el último informe. Frase original: «…${esc(S.shares_source.quote.replace(/^\S*\s/,''))}…»</p>`:''}
+  ${S?`<div class="w3 quad">${meters()}</div>`:''}
+  <nav class="tabs w3" role="tablist">${[['res','Resumen'],['oh','Overhead'],['gap','Gaps'],['dil','Dilución'],['doc','Documentos SEC']].map(([k,l])=>`<button role="tab" data-tab="${k}">${l}</button>`).join('')}</nav>
+  <div id="pane" class="w3"></div>`;
+  news=null;docs=null;tab('res');follow(t,id);
+  if(x)api('/api/extended?t='+q).then(d=>{if(id===run&&d.price&&$('#ext')){const c=(d.price/x.price-1)*100;$('#ext').innerHTML=`Fuera de horario: <b>${price(d.price)}</b> <span class="${cls(c)}">${pc(c)}</span>${fresh?`, market cap ${full(d.price*last.adjusted)}`:''}`}}).catch(()=>{});
+  api('/api/news?t='+q).catch(e=>({error:e.message,news:[]})).then(d=>{if(id!==run)return;news=d;if(d.sector)$('#sec').textContent=d.sector+', '+(d.industry||'');$('#cat').innerHTML='Catalizador: '+cat(d.catalyst)+(d.catalyst?` ${link(d.catalyst.url,d.catalyst.title)} <span class="dim">${esc(d.catalyst.source)}, ${d.catalyst.date}</span>`:'');drawNews()});
+}
+const meter=(zones,pos)=>`<div class="meter">${zones.map(([w,c,on])=>`<i class="${on?'on':''}" style="flex:${w};background:var(--${c})"></i>`).join('')}${pos==null?'':`<b style="left:${Math.max(1,Math.min(99,pos))}%"></b>`}</div>`;
+function anatomy(){
+  const h=S?.shares_history.at(-1);if(!h)return'';
+  const f=S.float_est,own=(f?.parts||[]).filter(p=>p.what==='Directivos').reduce((a,p)=>a+p.shares,0),lock=(f?.parts||[]).filter(p=>p.what.startsWith('Bloq')).reduce((a,p)=>a+p.shares,0),priv=(f?.parts||[]).find(p=>p.what==='Inversores privados'),new_=S.supply?.shares||0,bigs=(f?.parts||[]).filter(p=>p.big),bigN=bigs.reduce((a,p)=>a+p.shares,0);
+  const seg=(f?.parts?[['f0','Float',f.shares,'Se pueden negociar hoy'],['f1','Directivos',own,'Declaradas a la SEC'],['f1','Grandes accionistas',bigN,bigs.length===1?bigs[0].what.slice(12):bigs.length+' con más del 5%'],['f2','Bloqueadas',lock,(f.parts.find(p=>p.what.startsWith('Bloq'))||{}).what?.replace('Bloqueadas h','H')],['f2','Inversores privados',priv?.shares||0,priv?.free?'Ya pueden vender en bolsa':'Pendientes de permiso para vender']]:f?[['f0','Float',f.shares,'Se pueden negociar hoy'],['f1','Resto',h.adjusted-f.shares,'Directivos y afiliados']]:[['f0','En circulación',h.adjusted,'Float sin calcular']]).concat([['f3','Pueden salir',new_,'Aún no existen']]).filter(x=>x[2]>0);
+  return`<section class="w3"><h2>De qué se componen sus acciones</h2><div class="anat">${seg.map(([c,l,v])=>`<i class="${c}" style="flex:${v} 1 0" data-tip="${l}: ${full(v)}"></i>`).join('')}</div><dl class="parts4">${seg.map(([c,l,v,n])=>`<div><dt><i class="${c}"></i>${l}</dt><dd>${full(v)}<small>${esc(n||'')}</small></dd></div>`).join('')}${new_?'':'<div><dt><i class="f3"></i>Pueden salir</dt><dd class="dim">Sin lista<small>No se ha encontrado en sus documentos</small></dd></div>'}</dl></section>`;
+}
+function supplyMeter(){
+  const s=S.supply,o=Q?.overhead,trap=o?`<div><span>Volumen atrapado encima</span><b>${o.pct.toFixed(0)}%</b></div>`:'';
+  if(!s?.shares)return`<div class="big dim">Sin lista</div><p class="note">${s?.maybe.length?'Hay acciones registradas en un folleto, pero no consta si ya se emitieron. Mira la pestaña Overhead.':'No se ha encontrado cuántos warrants o convertibles quedan. No significa que no haya.'}</p><div class="parts">${trap}</div>`;
+  const by={};s.rows.forEach(r=>by[r.kind]=(by[r.kind]||0)+r.shares);
+  return`<div class="big">${s.level} overhead <span class="dim" style="font-size:17px;font-weight:400">+${full(s.pct)}%</span></div>${meter([[20,'up',s.level==='Poco'],[30,'warn',s.level==='Medio'],[50,'down',s.level==='Mucho']],s.pct)}<div class="ends"><span>0%</span><span>100% o más</span></div><div class="parts">${Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div><span>${esc(k)}</span><b>${full(v)}</b></div>`).join('')}${trap}</div><p class="note">Acciones nuevas que pueden salir, respecto a las actuales.</p>`;
+}
+function supplyTable(){
+  const s=S?.supply;if(!s||!s.rows.length&&!s.maybe.length)return'<p>No se ha encontrado una lista de warrants, convertibles u opciones en sus documentos recientes. No significa que no existan.</p>';
+  const px=Q?.quote.price,tr=(r,m)=>`<tr><td><b>${esc(r.kind)}</b><br><small class="dim">${esc(r.quote.slice(0,190))}</small></td><td class="n">${full(r.shares)}</td><td class="n">${r.price?price(r.price):'<span class="dim">s/d</span>'}</td><td>${m?'<span class="lv media"><i></i>Sin confirmar</span>':r.kind==='Línea de capital'?'Máximo al precio actual':r.price==null||px==null?'<span class="dim">Sin precio</span>':r.price<=px?'<span class="lv alta"><i></i>Interesa ejercer</span>':'<span class="lv"><i></i>Precio por encima</span>'}</td><td>${link(r.url,r.form+' '+r.filed)}</td></tr>`;
+  return(s.shares?`<div class="big">${full(s.shares)} acciones <span class="dim" style="font-size:17px;font-weight:400">+${full(s.pct)}% sobre las actuales</span></div>`:'<div class="big">Sin total confirmado</div>')+`<div class="scroll" style="max-height:620px;margin-top:18px"><table><tr><th>Tipo</th><th class="n">Acciones</th><th class="n">Precio</th><th>Situación</th><th>Documento</th></tr>${s.rows.map(r=>tr(r)).join('')}${s.maybe.map(r=>tr(r,1)).join('')}</table></div><p class="note">Acciones y precios ajustados por splits. Son las cifras de la fecha de cada documento: algunas pueden haberse ejercido o vencido después. Las que están sin confirmar no suman en el total. La línea de capital supone que se usa entera al precio actual.</p>`;
+}
+function meters(){
+  const m=S.meter,un=m.level[0]==='S',l=S.months_left,b=S.burn,z=(S.net?.quarters.length?S.net.quarters:S.net?.annual)||[],qs=!!S.net?.quarters.length,n=z.at(-1);
+  const doubt=S.shares_history.length&&Q&&Q.quote.volume>20*S.shares_history.at(-1).adjusted;
+  let cash;
+  if(l!=null)cash=`<div class="big">${l<6?'Poca':l<12?'Justa':'Holgada'}: ${mes(l)} meses</div>${meter([[6,'down',l<6],[6,'warn',l>=6&&l<12],[12,'up',l>=12]],l/24*100)}<div class="ends"><span>0 meses</span><span>24 o más</span></div>`;
+  else if(b&&b.monthly>=0)cash=`<div class="big">Genera caja</div>${meter([[1,'up',true]])}<div class="ends"><span>No gasta más de lo que ingresa en su operativa</span></div>`;
+  else cash='<div class="big dim">Sin dato</div><p class="note">La caja y el gasto declarados no son de la misma fecha o faltan.</p>';
+  const mx=Math.max(1,...z.map(x=>Math.abs(x.val))),neg=z.filter(x=>x.val<0).length;
+  return sect('','Dilución',`<div class="big">${un?m.level:m.level+' dilución'} <span class="dim" style="font-size:17px;font-weight:400">${m.score} de 100</span></div>${meter([[25,'up',m.level==='Poca'],[30,'warn',m.level==='Media'],[45,'down',m.level==='Mucha']],un?null:m.score)}<div class="ends"><span>Poca</span><span>Media</span><span>Mucha</span></div>
+    <div class="parts">${m.parts.map(p=>`<div><span>${esc(p.what)}</span><b>${esc(p.detail)}</b><span>${p.points} / ${p.max}</span></div>`).join('')}</div>${doubt?'<p class="note err">El volumen reciente apunta a acciones nuevas sin declarar: la dilución real puede ser mayor.</p>':''}`)
+  +sect('','Overhead',supplyMeter())
+  +sect('','Caja y cash flow',cash+`<div class="parts"><div><span>Flujo operativo al mes</span><b class="${cls(b?.monthly)}">${b?full(b.monthly)+' '+esc(b.unit):'Sin dato'}</b><span></span></div><div><span>${S.cash?.invest?'Caja e inversiones a corto':'Caja declarada'}</span><b>${S.cash?full(S.cash.value)+' '+esc(S.cash.unit)+(S.cash.usd?' <small class="dim">('+full(Math.round(S.cash.usd))+' USD)</small>':''):'Sin dato'}</b><span></span></div>${S.cash_now?`<div><span>Caja estimada hoy</span><b>${full(Math.round(S.cash_now.value))} USD</b><span></span></div>`:''}${(S.cash_now?.raises||[]).map(r=>`<div><span>Entró después del informe</span><b>${full(r.amount)} USD</b><span>${link(r.url,r.form+' '+r.filed)}</span></div>`).join('')}<div><span>Periodo medido</span><b>${b?b.start+' a '+b.end:'Sin dato'}</b><span></span></div></div><p class="note">Los meses se cuentan desde hoy, con el gasto restado y las ventas de acciones anunciadas sumadas, antes de comisiones.${b&&(new Date(b.end)-new Date(b.start))/864e5<100?' Medido en un solo trimestre: puede ser puntual.':''}</p>`)
+  +sect('','Pérdidas o beneficios',n?`<div class="big ${cls(n.val)}">${n.val<0?'Reporta pérdidas':'Reporta beneficios'}</div><p class="dim">${full(n.val)} ${esc(n.unit)}, ${qs?'trimestre':'año'} hasta ${n.end}</p>
+    <div style="display:flex;gap:3px;height:120px;margin:12px 0 4px">${z.map(x=>{const h=Math.max(2,Math.abs(x.val)/mx*56);return`<div style="flex:1;position:relative" data-tip="${x.start} a ${x.end}\n${x.val<0?'Pérdida':'Beneficio'}: ${full(x.val)} ${esc(x.unit)}${x.derived?'\nCalculado: año menos nueve meses':''}"><i style="position:absolute;left:50%;transform:translateX(-50%);width:min(24px,80%);height:${h}px;${x.val<0?'top:60px':'bottom:60px'};border-radius:3px;background:var(--${x.val<0?'down':'up'})"></i><i style="position:absolute;left:0;right:-3px;top:59.5px;height:1px;background:var(--axis)"></i></div>`}).join('')}</div><div class="ends"><span>${z[0].end}</span><span>${n.end}</span></div><p class="note">Pérdidas en ${neg} de los últimos ${z.length} ${qs?'trimestres':'años'} disponibles.</p>`:'<div class="big dim">Sin dato</div>');
+}
+let chart='tv';
+const TVX={NasdaqCM:'NASDAQ',NasdaqGM:'NASDAQ',NasdaqGS:'NASDAQ',NYSE:'NYSE','NYSE American':'AMEX'};
+function drawChart(k){
+  chart=k;$$('[data-ch]').forEach(b=>b.classList.toggle('on',b.dataset.ch===k));const box=$('#chbox');
+  if(k==='own'){box.innerHTML='<div id="pchart" class="chart hover"></div><p class="note">Los puntos marcan ofertas (424B), registros (S-1, S-3) y ventas de acciones no registradas (8-K 3.02). Pasa el cursor para ver cada uno.</p>';priceChart();return}
+  const ex=Q?.quote.exchange||'',pre=TVX[ex]||(/OTC/.test(ex)?'OTC':'');
+  box.innerHTML='<div class="tv tradingview-widget-container"><div class="tradingview-widget-container__widget" style="height:100%"></div></div>';
+  const s=document.createElement('script');s.src='https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';s.async=true;
+  s.textContent=JSON.stringify({symbol:(pre?pre+':':'')+cur.replace('-','.'),interval:'D',timezone:'America/New_York',theme:dark()?'dark':'light',style:'1',locale:'es',autosize:true,withdateranges:true,allow_symbol_change:false,backgroundColor:dark()?'#0e0f14':'#ffffff',gridColor:'rgba(128,134,155,0.12)',support_host:'https://www.tradingview.com'});
+  s.onerror=()=>{if($('#chbox')===box)box.innerHTML='<p class="err">No se pudo cargar TradingView.</p>'};
+  box.firstChild.append(s);
+}
+function overheadCard(){
+  const o=Q?.overhead;if(!o)return'<p class="dim">Sin historial suficiente.</p>';
+  const mx=Math.max(...o.rows.map(x=>x.pct)),rows=o.rows.slice().reverse();let put=false;
+  const now=`<div class="now">Precio actual: ${price(o.price)}</div>`;
+  return`<div class="big">${o.pct.toFixed(0)}% por encima</div><p class="dim">Parte del volumen del último año que se negoció a un precio mayor que el actual.</p><div class="oh" style="margin-top:12px">${rows.map(x=>{const above=x.low>o.price,h=!put&&!above?(put=true,now):'';return`${h}<span>${price(x.low)}</span><i data-tip="${price(x.low)} a ${price(x.high)}\n${x.pct.toFixed(1)}% del volumen" style="width:${x.pct/mx*100}%;background:var(--${above?'down':'blue'})"></i>`}).join('')}${put?'':now}</div>${o.levels.length?`<p class="note">Zonas con más volumen por encima: ${o.levels.map(l=>price(l.low)+' a '+price(l.high)).join('; ')}.</p>`:''}<p class="note">Quien compró más arriba puede vender al recuperar su precio. No incluye la última sesión.</p>`;
+}
+function trust(){
+  const age=d=>Math.round((Date.now()-new Date(d))/864e5),row=(k,d,src,lim,extra)=>{const a=d?age(d):null;return`<tr><td>${k}</td><td>${d||'Sin dato'}</td><td class="n">${a==null?'':a+' días'}</td><td><span class="lv ${a==null?'':a>lim?'media':''}"><i style="${a!=null&&a<=lim?'background:var(--up)':''}"></i>${a==null?'Falta':a>lim?'Antiguo':extra||'Reciente'}</span></td><td class="dim">${src}</td></tr>`};
+  return`<div class="scroll"><table class="trust"><tr><th>Dato</th><th>Fecha</th><th class="n">Antigüedad</th><th>Estado</th><th>Origen</th></tr>${row('Precio y volumen',Q?.quote.time?.slice(0,10),'Yahoo, vía no oficial. Puede llevar retraso.',5)}${row('Acciones',S?.shares_history.at(-1)?.date,'Portada del último informe a la SEC.',120)}${row('Caja',S?.cash?.date,'Balance presentado a la SEC.',120)}${row('Float',S?.float_est?.date,'Acciones menos directivos y bloqueadas. Es una estimación.',400,'Estimado')}${row('Overhead',S?.supply?.rows[0]?.filed,'Folletos e informes a la SEC. Puede haber cambiado desde entonces.',120,'Estimado')}${row('Resultado',(S?.net?.quarters.at(-1)||S?.net?.annual.at(-1))?.end,'Cuentas presentadas a la SEC.',120)}</table></div>`;
+}
+let news=null,docs=null,active='res';
+function drawNews(){
+  const el=$('#news');if(!el||!news)return;
+  el.innerHTML=news.error?`<p class="err">${esc(news.error)}</p>`:news.news.length?`<ul class="news">${news.news.map(n=>`<li>${link(n.url,n.title)}<small>${esc(n.publisher)}, ${new Date(n.time*1000).toLocaleString('es-ES',{dateStyle:'medium',timeStyle:'short'})}${n.others>3?', noticia de varios valores':''}</small></li>`).join('')}</ul>`:'<p class="dim">Sin noticias recientes sobre este valor.</p>';
+}
+const none='<p class="dim">Sin datos.</p>';
+function tab(k){
+  active=k;$$('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===k));
+  const P=$('#pane');
+  if(k==='res'){
+    P.innerHTML=`<section class="w2"><div class="row" style="justify-content:space-between;margin-bottom:12px"><h2 style="margin:0">Gráfico</h2><span class="seg"><button data-ch="tv">TradingView</button><button data-ch="own">Ofertas marcadas</button></span></div><div id="chbox"></div></section>`
+     +sect('','Noticias','<div id="news" class="dim">Cargando…</div>')
+     +sect('w2','Señales de dilución',(S?S.signals.map(s=>`<div class="sig"><span class="lv ${s.level}"><i></i>${{alta:'Alta',media:'Media',info:'Nota'}[s.level]}</span><div><b>${esc(s.title)}</b><br><span class="dim">${esc(s.detail)}</span> ${s.url?link(s.url,'Ver documento'):''}</div></div>`).join('')||'<p>Ninguna regla ha saltado. Eso no descarta warrants, convertibles o un ATM.</p>':none)+'<p class="note">Reglas automáticas sobre formularios y cifras declaradas.</p>')
+     +sect('','¿Cierra roja o verde tras un gap?','<div id="rg"></div>')+sect('w3','Mis notas','<textarea id="note" aria-label="Notas"></textarea>')
+     +sect('w3','¿Cuánto fiarte de estos datos?',trust());
+    drawNews();$$('[data-ch]').forEach(b=>b.onclick=()=>drawChart(b.dataset.ch));drawChart(chart);
+    $('#rg').innerHTML=!Q?none:['20','70'].map(k=>{const g=Q.gaps[k];return`<h3 style="margin-top:${k==='20'?0:18}px">Gaps del ${k}% o más</h3>`+(g.count?`<div class="key"><span><i class="r"></i>Roja <b>${g.red_n}</b></span><span><i class="g"></i>Verde <b>${g.green_n}</b></span></div>${redgreen(g.red_n,g.green_n)}<p class="note">${g.count} días desde ${esc(g.from)}.${g.count<10?' Muestra pequeña: dice poco.':''}</p>`:`<p class="dim">Ninguno desde ${esc(g.from)}.</p>`)}).join('');
+    const n=$('#note'),key='note:'+cur;n.value=localStorage.getItem(key)||'';n.oninput=()=>localStorage.setItem(key,n.value);
+  }
+  if(k==='oh')P.innerHTML=sect('w2','Acciones que pueden salir al mercado',supplyTable())+sect('','Volumen atrapado',overheadCard());
+  if(k==='gap'){
+    P.innerHTML=Q?`<section class="w3"><div class="row"><h2 style="margin:0">Historial de gaps</h2><label class="dim">Gap mínimo <select id="mg">${[10,20,30,50,70,100].map(v=>`<option${v===20?' selected':''}>${v}</option>`).join('')}</select> %</label></div><div id="gp" style="margin-top:14px"></div></section>`:sect('w3','Historial de gaps',none);
+    if(Q){$('#mg').onchange=gaps;gaps()}
+  }
+  if(k==='dil'){
+    const h=S?.shares_history||[];
+    P.innerHTML=sect('w2','Acciones en circulación, ajustadas por splits',h.length?'<div id="schart" class="chart"></div>'+`<details class="note"><summary>Ver tabla</summary><table><tr><th>Fecha</th><th>Informe</th><th class="n">Acciones</th></tr>${h.map(x=>`<tr><td>${x.date}</td><td>${esc(x.form)}</td><td class="n">${Math.round(x.adjusted).toLocaleString('es-ES')}</td></tr>`).reverse().join('')}</table></details>`:none)
+     +sect('','Dinero captado',S?.raised.length?`<table>${S.raised.map(x=>`<tr><td>${esc(x.what)}<br><small class="dim">${x.start} a ${x.end}</small></td><td class="n">${num(x.value)} ${esc(x.unit)}</td></tr>`).join('')}</table>`:'<p class="dim">Sin datos etiquetados en los dos últimos años.</p>')
+     +sect('w3','Cómo se calcula el float',S?.float_est?.parts?`<table style="max-width:760px"><tr><td>Acciones en circulación</td><td class="n">${full(h.at(-1).adjusted)}</td><td></td></tr>${S.float_est.parts.map(p=>`<tr><td>${esc(p.what)}</td><td class="n">−${full(p.shares)}</td><td>${link(p.url,p.form+' '+p.filed)}</td></tr>`).join('')}<tr><td><b>Float estimado</b></td><td class="n"><b>${full(S.float_est.shares)}</b></td><td></td></tr></table><p class="note">Se restan los directivos y los accionistas con más del 5%, según la tabla de la empresa y los formularios 13D y 13G. Los fondos solo se restan si pasan del 10%, y las grandes gestoras (BlackRock, Vanguard…), nunca. ${S.float_est.wide&&S.float_est.big?.length?`Sin restar a los grandes accionistas, como parece hacer Dilution Tracker, salen <b>${full(S.float_est.wide)}</b>. `:''}Las participaciones son de la fecha de cada documento.</p>`:S?.float_est?'<p>Calculado con el valor del float en dólares que la empresa declara una vez al año.</p>':'<p class="dim">No se ha encontrado una tabla de participaciones legible.</p>')
+     +sect('w3','Instrumentos mencionados en los documentos','<div id="ins" class="dim">Buscando en los textos de la SEC, unos segundos…</div>')
+     +sect('w3','Importes, warrants y precios extraídos','<div id="tm" class="dim">Buscando…</div>');
+    if(h.length)sharesChart(h);loadDocs();
+  }
+  if(k==='doc')P.innerHTML=sect('w3','Documentos relevantes en la SEC',S?.filings.length?`<div class="scroll" style="max-height:none"><table><tr><th>Fecha</th><th>Formulario</th><th>Qué es</th></tr>${S.filings.map(f=>`<tr><td>${f.date}</td><td>${link(f.url,f.form)}</td><td>${esc(f.what)}</td></tr>`).join('')}</table></div>`:none);
+}
+function gaps(){
+  const g=Q.gaps[$('#mg').value],f=(k,v)=>`<div><dt>${k}</dt><dd>${v}</dd></div>`;
+  if(!g.count){$('#gp').innerHTML=`<p>Ningún gap de ese tamaño desde ${esc(g.from)}.</p>`;return}
+  $('#gp').innerHTML=`<dl class="stats">${f('Días con gap',g.count)}${f('Cierra roja',`${g.red_n} (${g.red.toFixed(0)}%)`)}${f('Cierra verde',g.green_n)}${f('Toca el cierre previo',g.filled.toFixed(0)+'%')}${f('Máximo, mediana',pc(g.high))}${f('Mínimo, mediana',pc(g.low))}${f('Día siguiente en rojo',g.next_red==null?'Sin dato':g.next_red.toFixed(0)+'%')}</dl>
+  ${g.count<10?'<p class="note">Muestra pequeña: estos porcentajes dicen poco.</p>':''}<h3>Cierre respecto a la apertura en cada gap</h3><div id="gchart" class="chart"></div>
+  <div class="scroll" style="margin-top:16px"><table><tr><th>Fecha</th><th class="n">Gap</th><th class="n">Apertura</th><th class="n">Máximo</th><th class="n">Mínimo</th><th class="n">Cierre</th><th class="n">Volumen</th><th class="n">Día siguiente</th></tr>${g.days.map(y=>`<tr><td>${y.date}</td><td class="n">${pc(y.gap)}</td><td class="n">${price(y.open)}</td><td class="n">${pc(y.high)}</td><td class="n">${pc(y.low)}</td><td class="n ${cls(y.close)}">${pc(y.close)}</td><td class="n">${num(y.volume)}</td><td class="n ${cls(y.next)}">${pc(y.next)}</td></tr>`).join('')}</table></div>
+  <p class="note">Desde ${esc(g.from)}; se listan los 60 últimos. Máximo, mínimo y cierre se miden desde la apertura. Se excluyen días de split, precios menores de 0,10 y días con menos de 500.000 USD negociados.</p>`;
+  const d=g.days.slice().reverse(),el=$('#gchart'),W=el.clientWidth,H=200,hi=Math.max(5,...d.map(x=>x.close)),lo=Math.min(-5,...d.map(x=>x.close)),y=v=>14+(hi-v)/(hi-lo)*(H-28),bw=W/d.length,w=Math.min(24,Math.max(2,bw-2));
+  el.innerHTML=`<svg height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Cierre respecto a la apertura en cada día con gap"><line x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="var(--axis)"/>${d.map((x,i)=>`<g data-tip="${x.date}\nGap ${pc(x.gap)}\nCierre ${pc(x.close)} desde apertura"><rect x="${i*bw}" width="${bw}" height="${H}" fill="transparent"/><rect x="${i*bw+(bw-w)/2}" y="${Math.min(y(0),y(x.close))}" width="${w}" height="${Math.max(1,Math.abs(y(x.close)-y(0)))}" rx="2" fill="var(--${x.close<0?'down':'up'})"/></g>`).join('')}<text x="0" y="10">${pc(hi)}</text><text x="0" y="${H-1}">${pc(lo)}</text></svg>`;
+}
+function sharesChart(h){
+  const el=$('#schart'),W=el.clientWidth,H=230,mx=Math.max(...h.map(x=>x.adjusted)),bw=W/h.length,w=Math.min(24,bw-6),y=v=>24+(1-v/mx)*(H-50),every=Math.ceil(70/bw);
+  el.innerHTML=`<svg height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Acciones en circulación por informe"><line x1="0" x2="${W}" y1="${H-26}" y2="${H-26}" stroke="var(--axis)"/>${h.map((x,i)=>{const c=i*bw+bw/2,lab=(h.length-1-i)%every===0;return`<g data-tip="${x.date} (${esc(x.form)})\n${Math.round(x.adjusted).toLocaleString('es-ES')} acciones"><rect x="${i*bw}" width="${bw}" height="${H}" fill="transparent"/><rect x="${c-w/2}" y="${y(x.adjusted)}" width="${w}" height="${Math.max(1,H-26-y(x.adjusted))}" rx="2" fill="var(--blue)"/>${lab?`<text x="${c}" y="${y(x.adjusted)-6}" text-anchor="middle">${num(x.adjusted)}</text><text x="${c}" y="${H-8}" text-anchor="middle">${x.date.slice(0,7)}</text>`:''}</g>`}).join('')}</svg>`;
+}
+function priceChart(){
+  const el=$('#pchart');if(!Q?.bars.length){el.innerHTML=none;return}
+  const b=Q.bars.slice(-252),W=el.clientWidth-58,H=300,mx=Math.max(...b.map(x=>x[1])),mn=Math.min(...b.map(x=>x[1])),R=mx-mn||1,x=i=>i/Math.max(1,b.length-1)*W,y=v=>12+(mx-v)/R*(H-44);
+  const pts=b.map((d,i)=>`${x(i).toFixed(1)},${y(d[1]).toFixed(1)}`).join(' '),ev={};
+  (S?.filings||[]).filter(f=>/^(424B|S-1|S-3|F-1|F-3)/.test(f.base)||f.items.includes('3.02')).forEach(f=>{if(f.date<b[0][0])return;let i=b.findIndex(d=>d[0]>=f.date);if(i<0)i=b.length-1;(ev[i]??=[]).push(f)});
+  const mt=[0,.33,.66,1].map(k=>Math.round(k*(b.length-1)));
+  el.innerHTML=`<svg height="${H}" viewBox="0 0 ${W+58} ${H}" role="img" aria-label="Precio de cierre del último año">${[0,.5,1].map(k=>{const v=mx-k*R;return`<line x1="0" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${W+8}" y="${y(v)+4}">${price(v)}</text>`}).join('')}<polygon points="0,${H-32} ${pts} ${W},${H-32}" fill="var(--blue)" opacity=".1"/><polyline points="${pts}" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linejoin="round"/><line id="cx" y1="0" y2="${H-32}" stroke="var(--axis)" visibility="hidden"/>${Object.keys(ev).map(i=>`<circle cx="${x(i)}" cy="${y(b[i][1])}" r="5" fill="var(--warn)" stroke="var(--panel)" stroke-width="2"/>`).join('')}${mt.map((i,j)=>`<text x="${x(i)}" y="${H-8}" text-anchor="${j?j===3?'end':'middle':'start'}">${b[i][0]}</text>`).join('')}</svg>`;
+  el.onpointermove=e=>{
+    const px=e.clientX-el.getBoundingClientRect().left,i=Math.max(0,Math.min(b.length-1,Math.round(px/W*(b.length-1))));
+    const near=Object.keys(ev).map(Number).filter(k=>Math.abs(x(k)-px)<=6).sort((p,q)=>Math.abs(x(p)-px)-Math.abs(x(q)-px))[0],k=near??i,c=$('#cx');
+    c.setAttribute('x1',x(k));c.setAttribute('x2',x(k));c.setAttribute('visibility','visible');
+    showTip(e,`${b[k][0]}\nCierre ${price(b[k][1])}\nVolumen ${num(b[k][2])}`+(ev[k]||[]).slice(0,4).map(f=>`\n${f.form} ${f.date}: ${f.what}`).join(''));
+  };
+  el.onpointerleave=()=>{tip.hidden=true;$('#cx')?.setAttribute('visibility','hidden')};
+}
+async function loadDocs(){
+  const id=run;
+  if(!docs)try{const d=await api('/api/docs?t='+encodeURIComponent(cur));if(id!==run)return;docs=d}catch(e){if(id===run&&$('#ins'))$('#ins').textContent=$('#tm').textContent=e.message;return}
+  if(!$('#ins'))return;
+  const d=docs;$('#ins').className=$('#tm').className='';
+  $('#ins').innerHTML=`<div class="scroll"><table><tr><th>Instrumento</th><th class="n">Documentos</th><th>Más recientes</th></tr>${d.instruments.map(x=>`<tr><td>${esc(x.name)}</td><td class="n">${x.count}</td><td>${x.hits.map(h=>link(h.url,h.form+' '+h.date)).join(', ')||'Ninguno'}</td></tr>`).join('')}</table></div><p class="note">Documentos de los dos últimos años que contienen la expresión. Una mención no prueba que el instrumento siga vigente.</p>`;
+  $('#tm').innerHTML=d.terms===null?'<p style="margin-bottom:10px">Para leer estos detalles, la SEC pide un email de contacto. Es gratis.</p><button id="opencfg">Añadir contacto</button>':
+   (d.terms.map(f=>`<h3>${link(f.url,f.form+' '+f.date)}</h3>${f.error?`<p class="err">${esc(f.error)}</p>`:f.terms.length?`<div class="scroll"><table>${f.terms.map(x=>`<tr><td>${esc(x.term)}</td><td><b>${esc(x.value)}</b></td><td class="dim">${esc(x.quote)}</td></tr>`).join('')}</table></div>`:'<p class="dim">No se han reconocido términos.</p>'}`).join('')||'<p>No hay ofertas ni registros recientes.</p>')+'<p class="note">Extracción automática: comprueba cada cifra en la frase original y en el documento.</p>';
+}
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(cur&&$('#pane')){if(active==='res'&&$('#pchart'))priceChart();if(active==='gap'&&Q)gaps();if(active==='dil'&&S?.shares_history.length)sharesChart(S.shares_history)}},200)});
+
+const mark=c=>$('#s_sec_contact').textContent=c.sec_contact?'(guardado)':'(sin configurar)';
+$('#cfg').onclick=async()=>{$('#cerr').textContent='';$('#dlg').showModal();try{mark(await api('/api/config'))}catch(e){$('#cerr').textContent=e.message}};
+$('#close').onclick=()=>$('#dlg').close();
+$('#cf').onsubmit=async e=>{e.preventDefault();try{mark(await api('/api/config',{method:'POST',body:JSON.stringify(Object.fromEntries(new FormData(e.target)))}));e.target.reset();$('#dlg').close();if(cur)load(cur)}catch(x){$('#cerr').textContent=x.message}};
+const dark=()=>document.documentElement.classList.contains('dark'),modeText=()=>$('#mode').textContent=dark()?'Modo claro':'Modo oscuro';
+$('#mode').onclick=()=>{document.documentElement.classList.toggle('dark');localStorage.setItem('modo',dark()?'oscuro':'claro');modeText();if(cur&&active==='res'&&$('#chbox'))drawChart(chart)};
+modeText();drawList();{const t=location.hash.slice(1);(/^[A-Z0-9][A-Z0-9.\-]{0,9}$/.test(t)?load(t):showScan()).then(checkHealth)}setInterval(checkHealth,18e5);
+</script>
+</body>
+</html>
